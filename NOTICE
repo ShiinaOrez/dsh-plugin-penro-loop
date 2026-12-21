@@ -1,0 +1,12 @@
+dsh-plugin-penro-loop
+Copyright 2026 ShiinaOrez
+
+This project implements the Penro Loop context self-management algorithm for
+DeepSeek Harness (DSH), based on:
+
+- Xiangjin Xie, "Penro Loop: The Endless Ascent Inside a Finite Context Window"
+  (arXiv:2612.27532v1, 2026)
+- Reference implementation: https://github.com/muzhi-xie/penro-loop (Apache-2.0)
+
+DeepSeek Harness (DSH) is developed by DeepSeek AI:
+- https://github.com/deepseek-ai/deepseek-harness

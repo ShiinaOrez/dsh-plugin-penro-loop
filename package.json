@@ -1,0 +1,127 @@
+{
+  "name": "dsh-plugin-penro-loop",
+  "version": "0.1.0",
+  "description": "Penro Loop (arXiv:2612.27532) context self-management, economic tool-output offloading, and contextual time travel plugin for DeepSeek Harness (DSH).",
+  "license": "Apache-2.0",
+  "author": "ShiinaOrez",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ShiinaOrez/dsh-plugin-penro-loop.git"
+  },
+  "homepage": "https://github.com/ShiinaOrez/dsh-plugin-penro-loop#readme",
+  "bugs": {
+    "url": "https://github.com/ShiinaOrez/dsh-plugin-penro-loop/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "penro-loop",
+    "context-management",
+    "compaction",
+    "llm-agent",
+    "cordis"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./policy": {
+      "types": "./lib/policy/index.d.ts",
+      "default": "./lib/policy/index.js"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/**/*.js",
+    "lib/**/*.js.map",
+    "lib/**/*.d.ts",
+    "lib/**/*.d.ts.map",
+    "locale/*.json",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "icon": "./icon.svg",
+  "engines": {
+    "node": ">=22.18.0",
+    "dsh": ">=0.3.0-rc.4 <0.4.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test build-tests/tests/*.test.js",
+    "check:hygiene": "node scripts/check-hygiene.mjs",
+    "verify": "npm run typecheck && npm test && npm run check:hygiene"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.2.0",
+    "@deepseek-ai/dsh-agent": ">=0.3.0-alpha.0",
+    "@deepseek-ai/dsh-commands": ">=0.3.0-alpha.0",
+    "@deepseek-ai/dsh-compaction": ">=0.3.0-alpha.0",
+    "@deepseek-ai/dsh-llm": ">=0.3.0-alpha.0",
+    "@deepseek-ai/dsh-session": ">=0.3.0-alpha.0",
+    "@deepseek-ai/dsh-session-data": ">=0.3.0-alpha.0",
+    "@deepseek-ai/dsh-session-log-deepseek": ">=0.3.0-alpha.0",
+    "@deepseek-ai/dsh-session-projection": ">=0.3.0-alpha.0",
+    "@deepseek-ai/dsh-session-store": ">=0.3.0-alpha.0",
+    "@deepseek-ai/dsh-spill": ">=0.3.0-alpha.0",
+    "@deepseek-ai/dsh-storage-domain": ">=0.3.0-alpha.0",
+    "@deepseek-ai/dsh-system-prompt": ">=0.3.0-alpha.0",
+    "@deepseek-ai/dsh-token-meter": ">=0.3.0-alpha.0",
+    "@deepseek-ai/dsh-tools": ">=0.3.0-alpha.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-commands": { "optional": true },
+    "@deepseek-ai/dsh-session-log-deepseek": { "optional": true },
+    "@deepseek-ai/dsh-spill": { "optional": true }
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-brand": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-util-values": "0.3.0-rc.4",
+    "@deepseek-ai/schemastery": "^3.20.1",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "^4.2.1",
+    "@deepseek-ai/dsh-agent": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-agent-loop": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-command-compact": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-commands": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-compaction": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-llm-deepseek": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-session": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-session-data": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-session-data-persisted": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-session-log-deepseek": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-session-persistence-jsonl": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-session-projection": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-session-store": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-spill": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-spill-local": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-storage": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-storage-domain": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-storage-json": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-system-prompt": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-token-meter": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-tool-registry-native": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.4",
+    "@types/node": "^22.18.0",
+    "typescript": "^5.8.0"
+  }
+}

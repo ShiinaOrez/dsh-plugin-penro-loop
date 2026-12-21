@@ -1,0 +1,18 @@
+# Penro Loop replaces basic reactive compaction and takes ownership of
+# economic tool-output ingress offloading.
+# Disabling or removing this bundle restores both built-in rows automatically.
+- id: compaction-basic
+  disabled: true
+
+- id: spill-policy
+  disabled: true
+
+- insert:
+    - id: penro-loop
+      name: dsh-plugin-penro-loop
+      config:
+        preset: latest
+        enableTimeTravel: true
+        allowCrossSessionTimeTravel: false
+        enableIngressOffload: true
+        autoCompactionFallback: true
