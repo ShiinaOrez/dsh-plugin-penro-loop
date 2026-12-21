@@ -1,5 +1,7 @@
 # dsh-plugin-penro-loop
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 English | [中文](README.zh.md)
 
 A pure third-party **DeepSeek Harness (DSH)** plugin implementing **Penro Loop** ([*Penro Loop: The Endless Ascent Inside a Finite Context Window*](https://arxiv.org/html/2612.27532v1), arXiv:2612.27532v1) natively over DSH's Cordis architecture — with **zero upstream core edits**.
@@ -138,7 +140,7 @@ npm run verify   # Runs tsc typecheck, full unit + live Cordis DSH integration &
 
 ## Attribution & License
 
-Licensed under **Apache-2.0** (see [LICENSE](LICENSE) and [NOTICE](NOTICE)).
+Licensed under the **MIT + NO CLAUDE License (`MITNC-1.0`)** (`SPDX-License-Identifier: LicenseRef-MITNC-1.0`; see [LICENSE](LICENSE) and [NOTICE](NOTICE)) — MIT-style permissions for everyone except Anthropic, PBC and its affiliates/products/training pipelines (source-available license; see [`the-shop/mitnc`](https://github.com/the-shop/mitnc)).
 
 Based on:
 - Xiangjin Xie, *Penro Loop: The Endless Ascent Inside a Finite Context Window*, [arXiv:2612.27532v1](https://arxiv.org/html/2612.27532v1) (2026)

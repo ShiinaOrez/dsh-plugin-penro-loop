@@ -2,7 +2,7 @@
   "name": "dsh-plugin-penro-loop",
   "version": "0.1.0",
   "description": "Penro Loop (arXiv:2612.27532) context self-management, economic tool-output offloading, and contextual time travel plugin for DeepSeek Harness (DSH).",
-  "license": "Apache-2.0",
+  "license": "SEE LICENSE IN LICENSE",
   "author": "ShiinaOrez",
   "repository": {
     "type": "git",

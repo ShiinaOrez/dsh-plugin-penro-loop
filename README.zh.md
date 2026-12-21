@@ -1,5 +1,7 @@
 # dsh-plugin-penro-loop
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 [English](README.md) | 中文
 
 面向 **DeepSeek Harness (DSH)** 的纯第三方开源插件，零 Core 修改、原生落地论文 [*Penro Loop: The Endless Ascent Inside a Finite Context Window*](https://arxiv.org/html/2612.27532v1)（arXiv:2612.27532v1）的上下文自管理框架。
@@ -128,7 +130,7 @@ npm run verify   # 运行 TypeScript 类型检查、单元测试 + 真实 Cordis
 
 ## 致谢与协议
 
-采用 **Apache-2.0** 协议开源（见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)）。
+采用 **MIT + NO CLAUDE License（`MITNC-1.0` / `LicenseRef-MITNC-1.0`）** 协议（见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)）——在标准 MIT 宽松授权基础上，明确排除 Anthropic, PBC 及其关联方、产品与训练管线的任何使用权（来源：[`the-shop/mitnc`](https://github.com/the-shop/mitnc)，属于基于 MIT 的 source-available 协议）。
 
 - 论文：Xiangjin Xie, *Penro Loop: The Endless Ascent Inside a Finite Context Window*（[arXiv:2612.27532v1](https://arxiv.org/html/2612.27532v1), 2026）
 - 参考实现：[muzhi-xie/penro-loop](https://github.com/muzhi-xie/penro-loop)（Apache-2.0）
