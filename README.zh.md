@@ -28,7 +28,8 @@
 |---|---|---|
 | **DSH 核心版本** | `>=0.3.0-rc.4 <0.4.0` | 已通过 `0.3.0-rc.4` 真实 V4 JSONL 扫描器与 DeepSeek 线缆序列化器验证。 |
 | **Node.js** | 插件库/测试 `>=22.18.0`；DSH CLI `^24.22.3 \|\| >=26.13.1` | 通过 `dsh` CLI 运行时需满足 DSH CLI 自身声明的 Node 版本要求。 |
-| **`dsh-base` / CLI / `web` profile** | **支持** | 提供必需的 `ctx.storageDomain`、`ctx.sessions`、`ctx.tokenMeter`、`ctx.tools`、`ctx.llm`、`ctx.systemPrompt`。 |
+| **`sdk` / `headless` / `acp` profile** | **完整独占支持** *（已在 `0.3.0-rc.4` 实测）* | 根级 `compaction-basic` 与 `spill-policy` 由 `cordis.patch.yml` 自动禁用，执行 `dsh plugin --profile <name> remove dsh-plugin-penro-loop` 后自动完整恢复原生组件。 |
+| **`web` / `sdk-preset` profile** | **支持（工具 + 卸载 + 瞬态提示；Preset 隔离压缩说明）** *（已在 `0.3.0-rc.4` 实测）* | 可正常从 GitHub 安装、启动与卸载，`penro_context`、`penro_time_travel`、`/penro`、`<penro_notice>` 与 `spill-policy` 替换均对 preset Agent 生效。但 `dsh-web-app` / `dsh-sdk-preset` 会在各 Agent Preset（如 `preset-standard`、`preset-ptc`）内部挂载隔离的 `compaction-basic` + `command-compact`，因此在 Web Preset 会话中 `/compact` 与 Preset 级自动压缩默认仍走其内部 `BasicCompactionEngine`，如需独占替换需在对应 Preset 的 `config.plugins` 中替换。 |
 | **`desktop` profile** | 由 DSH Desktop 保留管理 | 按 DSH CLI 文档，`desktop` profile 由桌面端管理；命令行请使用 `cli` / `web` 或自定义 profile。 |
 | **`sdk-minimal` profile** | **不支持默认 `cordis.patch.yml`** | `sdk-minimal` 未挂载 `ctx.storageDomain`，直接启用默认补丁会禁用 `compaction-basic` 且 Penro 无法挂载；自定义 SDK 组合需先挂载 `@deepseek-ai/dsh-storage-domain`。 |
 | **纯 PTC 工具注册表** | **仅支持 `find`/`read`/时间旅行** | `penro_context(action="replace")` 要求模型以原生单工具调用发起，嵌套在 `run_code` 中的调用会被 fail-closed 拒绝。 |
@@ -37,16 +38,22 @@
 
 ## 安装方式
 
-直接通过 DSH CLI 从 GitHub 安装（仓库包含预编译 `lib/`，无需 pnpm 构建脚本授权）：
+直接通过 DSH CLI 从 GitHub 安装（仓库包含预编译 `lib/`，无需 pnpm 构建脚本授权；`dsh plugin` **必须**指定 `--profile <name>`）：
 
 ```bash
-dsh plugin add github:ShiinaOrez/dsh-plugin-penro-loop
+# 根级 Profile（完整独占替换 compaction-basic 与 spill-policy）：
+dsh plugin --profile headless add github:ShiinaOrez/dsh-plugin-penro-loop
+# 或：
+dsh plugin --profile sdk add github:ShiinaOrez/dsh-plugin-penro-loop
+
+# Preset 级 Web Profile：
+dsh plugin --profile web add github:ShiinaOrez/dsh-plugin-penro-loop
 ```
 
-指定支持的 profile（例如 `web`）：
+卸载并自动恢复 DSH 原生 `compaction-basic` 与 `spill-policy`：
 
 ```bash
-dsh plugin --profile web add github:ShiinaOrez/dsh-plugin-penro-loop
+dsh plugin --profile <name> remove dsh-plugin-penro-loop
 ```
 
 > **Bundle 补丁说明（`cordis.patch.yml`）**：

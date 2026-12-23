@@ -30,7 +30,8 @@ Even with high KV-prefix cache hit rates, carrying obsolete tool outputs and fin
 |---|---|---|
 | **DSH Core** | `>=0.3.0-rc.4 <0.4.0` | Verified against `0.3.0-rc.4` V4 JSONL scanner & DeepSeek wire serializer. |
 | **Node.js** | Library/tests `>=22.18.0`; DSH CLI `^24.22.3 \|\| >=26.13.1` | Follow the DSH CLI manifest's Node engine when running via `dsh`. |
-| **`dsh-base` / CLI / `web` profiles** | **Supported** | Provides required `ctx.storageDomain`, `ctx.sessions`, `ctx.tokenMeter`, `ctx.tools`, `ctx.llm`, `ctx.systemPrompt`. |
+| **`sdk` / `headless` / `acp` profiles** | **Full exclusive support** *(live-verified on `0.3.0-rc.4`)* | Root-scoped `compaction-basic` & `spill-policy` are disabled by `cordis.patch.yml` and cleanly restored on `dsh plugin --profile <name> remove dsh-plugin-penro-loop`. |
+| **`web` / `sdk-preset` profiles** | **Supported (tools + ingress + notice; preset compaction caveat)** *(live-verified on `0.3.0-rc.4`)* | Installs, boots, and uninstalls cleanly; `penro_context`, `penro_time_travel`, `/penro`, `<penro_notice>`, and `spill-policy` replacement reach preset agents. However, `dsh-web-app` / `dsh-sdk-preset` mount an isolated `compaction-basic` + `command-compact` inside each agent preset (`preset-standard`, `preset-ptc`, etc.), so `/compact` and preset-level auto-compaction still route to the preset's `BasicCompactionEngine` unless `compaction-basic` is swapped inside that preset's `config.plugins`. |
 | **`desktop` profile** | Reserved by DSH Desktop | Per DSH CLI docs, the `desktop` profile is managed by the Desktop app; manage plugins from Desktop or use npm CLI profiles (`cli`, `web`, custom). |
 | **`sdk-minimal` profile** | **Not supported with default `cordis.patch.yml`** | `sdk-minimal` omits `ctx.storageDomain`; applying the default patch disables `compaction-basic` without a storage backend for Penro. Mount `@deepseek-ai/dsh-storage-domain` before enabling Penro in custom SDK compositions. |
 | **PTC-only tool registries** | **Read/Find/Time-Travel only** | `penro_context(action="replace")` requires direct solo native tool invocation and fails closed on nested `run_code` subcalls. |
@@ -39,16 +40,22 @@ Even with high KV-prefix cache hit rates, carrying obsolete tool outputs and fin
 
 ## Installation
 
-Install directly from GitHub via the DSH CLI (pre-compiled `lib/` is committed so no build-script approval is required):
+Install directly from GitHub via the DSH CLI (pre-compiled `lib/` is committed so no pnpm build-script approval is required; `--profile <name>` is **required** by `dsh plugin`):
 
 ```bash
-dsh plugin add github:ShiinaOrez/dsh-plugin-penro-loop
+# Root-scoped profiles (full exclusive compaction + ingress replacement):
+dsh plugin --profile headless add github:ShiinaOrez/dsh-plugin-penro-loop
+# or:
+dsh plugin --profile sdk add github:ShiinaOrez/dsh-plugin-penro-loop
+
+# Preset-scoped Web profile:
+dsh plugin --profile web add github:ShiinaOrez/dsh-plugin-penro-loop
 ```
 
-Or for a specific supported profile (e.g., `web`):
+Uninstall and restore DSH's native `compaction-basic` and `spill-policy` rows automatically:
 
 ```bash
-dsh plugin --profile web add github:ShiinaOrez/dsh-plugin-penro-loop
+dsh plugin --profile <name> remove dsh-plugin-penro-loop
 ```
 
 > **Bundle Patch Behavior (`cordis.patch.yml`)**:
